@@ -59,6 +59,8 @@ button{font:inherit;color:inherit}
 .alert{display:flex;gap:10px;padding:10px 14px;border-radius:16px;background:var(--soft);border-left:5px solid var(--warn);font-size:14px;margin-bottom:10px}
 .alert.bad{border-left-color:var(--bad)}
 .alert b{color:var(--tx)}
+dialog.card{color:var(--tx);max-width:420px;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.45)}
 </style>
 
 <style>
@@ -199,6 +201,12 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin-top:24px}
   </div>
   <footer>İşaretlerin, notların ve tarihlerin bu tarayıcıda saklanır ♡ · Ders bilgileri EgeDers notlarından alındı</footer>
 </div>
+
+<dialog id="rstd" class="card" aria-labelledby="rsth">
+  <h2 id="rsth">İşaretler silinsin mi?</h2>
+  <div>Tamamlanan blok işaretlerinin ve konu takibi işaretlerinin hepsi silinecek. Bu geri alınamaz. Notların, YİD'lerin ve sınav tarihlerin kalır.</div>
+  <div class="btns"><button class="b" id="rstno" type="button" autofocus>Vazgeç</button><button class="b p" id="rstyes" type="button">Sil</button></div>
+</dialog>
 
 <script>
 /* ---- Dersler ---- */
@@ -495,9 +503,11 @@ $('cg').onchange=e=>{
  else if(y){const v=e.target.value;Y[y]=v===''?null:Math.max(0,Math.min(100,+v));store('final_yid',Y);cards()}
 };
 $('exl').onchange=e=>{const k=e.target.dataset.x;if(!k)return;if(e.target.value)X[k]=e.target.value;else delete X[k];store('final_tarih',X);exl();day();stats()};
-let rstT=null;
-$('rst').onclick=()=>{if(!rstT){$('rst').textContent='Emin misin? Silmek için tekrar bas';rstT=setTimeout(()=>{rstT=null;$('rst').textContent='İşaretleri sıfırla'},4000);return}
- clearTimeout(rstT);rstT=null;$('rst').textContent='İşaretleri sıfırla';S={};T={};store('final_isaret',S);store('final_konu',T);day();tabs();stats();cards()};
+$('rst').onclick=()=>$('rstd').showModal();
+$('rstno').onclick=()=>$('rstd').close();
+$('rstyes').onclick=()=>{$('rstd').close();S={};T={};store('final_isaret',S);store('final_konu',T);day();tabs();stats();cards()};
+/* Sayfadan çıkışta onay (metni tarayıcı belirler) */
+window.addEventListener('beforeunload',e=>{e.preventDefault();e.returnValue=''});
 
 alerts();tabs();day();cards();exl();stats();now();nLoad();tShow();
 setInterval(()=>{now();stats();if(!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.x))exl();if(sel===todayIdx())day()},60000);
