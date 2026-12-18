@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Güzin'in final programı</title>
+<meta name="claude:search" content="Final sınavlarına 19 Aralık'tan 3 Ocak'a kadar günlük çalışma planı. Her ders için gerekli final notu hesabı, konu takibi, sınav tarihi girişi, odak sayacı ve hata defteri var. Pembe, noktalı arka planlı, açık ve koyu temalı bir çalışma programı sayfasıdır.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: pembe sıcak palet, Nunito, noktalı zemin. Düzen: üstte özet, ortada günlük plan, altta ders kartları. */
+:root{--bg:#fff4f8;--card:#ffffff;--line:#f7d6e3;--soft:#ffe9f1;--tx:#5a2d42;--mut:#98667d;--acc:#e0568a;--acc2:#f9a8c7;--on-acc:#ffffff;--dot:#f9cfe0;--field:#fffafc;--ok:#2f9a6a;--warn:#c9821a;--bad:#d2405a;
+  --c-AE:#9b72e0;--c-SH:#ee8547;--c-ME:#6d74d6;--c-SE:#2f9fb3;--c-KY:#b8862b;--c-MI:#2fa58a;--c-AV:#62a73b;--c-DA:#a07656;--c-PR:#4f8fd6;--c-AH:#e5537a;--c-EI:#cc5fae}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1218;--card:#2a1a23;--line:#4a2c3b;--soft:#3a2430;--tx:#fbe4ee;--mut:#c99bb0;--acc:#ff8fbf;--acc2:#a84f78;--on-acc:#3a1426;--dot:#3d2632;--field:#22151c;--ok:#6fd8a6;--warn:#f0c063;--bad:#ff8fa3;
+  --c-AE:#c4a5ff;--c-SH:#ffad7a;--c-ME:#a9aeff;--c-SE:#7fd6e6;--c-KY:#f0c063;--c-MI:#6fd8bb;--c-AV:#9edc75;--c-DA:#d8ae8c;--c-PR:#8fbaff;--c-AH:#ff8fab;--c-EI:#f39bd8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1218;--card:#2a1a23;--line:#4a2c3b;--soft:#3a2430;--tx:#fbe4ee;--mut:#c99bb0;--acc:#ff8fbf;--acc2:#a84f78;--on-acc:#3a1426;--dot:#3d2632;--field:#22151c;--ok:#6fd8a6;--warn:#f0c063;--bad:#ff8fa3;
+  --c-AE:#c4a5ff;--c-SH:#ffad7a;--c-ME:#a9aeff;--c-SE:#7fd6e6;--c-KY:#f0c063;--c-MI:#6fd8bb;--c-AV:#9edc75;--c-DA:#d8ae8c;--c-PR:#8fbaff;--c-AH:#ff8fab;--c-EI:#f39bd8;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:22px 22px;color:var(--tx);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;transition:background-color .3s,color .3s}
+h1,h2,h3{text-wrap:balance;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+</style>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;padding:8px 0;margin:0 -4px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);overflow-x:auto}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--mut);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--soft)}
+.nav a:hover{color:var(--acc)}
+.nav .sp{flex:1}
+.theme{background:var(--card);border:2px solid var(--line);color:var(--acc);border-radius:999px;padding:5px 13px;cursor:pointer;font-size:13px;font-weight:800;white-space:nowrap}
+.hero{text-align:center;margin:18px 0 6px}
+.hero h1{font-size:32px;font-weight:800;color:var(--acc)}
+.hero h1 i{font-style:normal;display:inline-block;animation:beat 1.6s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.sub{color:var(--mut);font-size:14px}
+.cheer{display:inline-block;margin-top:10px;background:var(--card);border:2px dashed var(--acc2);border-radius:999px;padding:6px 16px;font-size:14px;color:var(--acc);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:800;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px;transition:background-color .3s,border-color .3s}
+.card h2{font-size:18px;font-weight:800;color:var(--acc);margin-bottom:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px}
+.two .card{margin:0}
+.now-main{font-size:19px;font-weight:800;margin:4px 0}
+.now-next{color:var(--mut);font-size:14px;margin-top:10px;background:var(--soft);border-radius:14px;padding:8px 12px}
+.timer{font-size:54px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:var(--acc);line-height:1.2}
+.mode{text-align:center;color:var(--mut);font-size:14px;font-weight:600}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.b{background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:7px 15px;cursor:pointer;font-size:14px;font-weight:600}
+.b:hover{border-color:var(--acc2)}
+.b.p{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.pill{font-size:12px;padding:3px 11px;border-radius:999px;background:var(--soft);color:var(--acc);font-weight:700;white-space:nowrap}
+.pill.on{background:var(--acc);color:var(--on-acc)}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
+.alert{display:flex;gap:10px;padding:10px 14px;border-radius:16px;background:var(--soft);border-left:5px solid var(--warn);font-size:14px;margin-bottom:10px}
+.alert.bad{border-left-color:var(--bad)}
+.alert b{color:var(--tx)}
+</style>
+
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.tab{background:var(--soft);border:2px solid transparent;color:var(--mut);border-radius:14px;padding:5px 11px;cursor:pointer;white-space:nowrap;font-size:13px;font-weight:700;text-align:center;line-height:1.25}
+.tab small{display:block;font-weight:600;font-size:11px;opacity:.85}
+.tab.td{border-color:var(--acc2);color:var(--acc)}
+.tab.on{background:var(--acc);color:var(--on-acc)}
+.tab .dp{display:block;height:3px;border-radius:3px;background:currentColor;opacity:.25;margin-top:3px;transform-origin:left}
+.dayhead{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.dayhead b{font-size:18px;font-weight:800}
+.row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:6px 0;border-top:1.5px dashed var(--line);align-items:start}
+.tm{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums;padding-top:8px;font-weight:600}
+.blk{border-radius:16px;padding:9px 12px;display:flex;gap:10px;cursor:pointer;border:2px solid;transition:transform .15s}
+.blk:hover{transform:translateY(-1px)}
+.blk input{width:18px;height:18px;margin-top:3px;accent-color:var(--acc);flex-shrink:0}
+.blk small{font-weight:800;font-size:12px;display:block}
+.blk em{font-style:normal;color:var(--mut);font-size:12px;margin-left:6px;font-weight:600}
+.done .blk{opacity:.6}
+.done .tx{text-decoration:line-through}
+.done small::after{content:" ✓"}
+.oth{color:var(--mut);padding:7px 12px;font-size:14px}
+.exam{color:var(--on-acc);background:var(--acc);border-radius:16px;font-weight:800}
+.cur .blk,.cur .oth{box-shadow:0 0 0 3px var(--acc2);border-radius:16px}
+.bonus{margin-top:12px;background:var(--soft);border-radius:16px;padding:10px 14px;font-size:14px}
+.bonus b{color:var(--acc)}
+@media (max-width:520px){.row{grid-template-columns:74px 1fr;gap:8px}.timer{font-size:44px}.hero h1{font-size:26px}}
+</style>
+
+<style>
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.cc{border:2px solid;border-radius:20px;padding:14px 16px;background:var(--card)}
+.cc h3{font-size:16px;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.cc .meta{font-size:12px;color:var(--mut);margin:2px 0 10px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.calc label{font-size:12px;color:var(--mut);font-weight:600;display:block}
+input[type=number],input[type=datetime-local],select,textarea{width:100%;background:var(--field);color:var(--tx);border:2px solid var(--line);border-radius:12px;padding:6px 10px;font:inherit;font-size:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc2);outline:none}
+textarea{min-height:150px;margin-top:10px;resize:vertical}
+.need{border-radius:14px;padding:8px 12px;background:var(--soft);font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.need b{font-size:20px;font-weight:800}
+.bar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:999px;transition:width .4s}
+.pt{font-size:12px;color:var(--mut);margin-top:10px}
+.topics{margin:8px 0 0;padding:0;list-style:none;font-size:13px}
+.topics li{padding:3px 0}
+.topics label{display:flex;gap:8px;cursor:pointer;align-items:flex-start}
+.topics input{accent-color:var(--acc);margin-top:3px}
+.topics .dn span{text-decoration:line-through;opacity:.55}
+.rule{font-size:12px;color:var(--mut);margin-top:8px;border-top:1.5px dashed var(--line);padding-top:8px}
+.exl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.exi{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;border:2px solid}
+.exi b{font-weight:800;font-size:14px}
+.exi .cdn{font-size:12px;color:var(--mut)}
+.rules{font-size:14px;margin:0;padding:0;list-style:none}
+.rules li{margin:7px 0;padding-left:22px;position:relative}
+.rules li::before{content:"♡";position:absolute;left:0;color:var(--acc)}
+.rules b{color:var(--acc)}
+footer{color:var(--mut);font-size:12px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="#bugun">Bugün</a><a href="#plan">Plan</a><a href="#dersler">Dersler</a><a href="#sinav">Sınav tarihleri</a><a href="#defter">Hata defteri</a><a href="#yontem">Yöntem</a>
+    <span class="sp"></span>
+    <button class="theme" id="theme" type="button"></button>
+  </div>
+
+  <div class="hero">
+    <h1>Güzin'in final programı <i>♡</i></h1>
+    <div class="sub">19 Aralık – 22 Ocak · finaller 4–15 Ocak, bütünlemeler 16–22 Ocak · notlarına göre ağırlıklı plan</div>
+    <div class="cheer" id="cheer"></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>Finallere kalan</span><b id="cd">–</b></div>
+    <div class="stat"><span>Sıradaki sınav</span><b id="nxn">–</b></div>
+    <div class="stat"><span>Toplam plan</span><b id="tot">–</b></div>
+    <div class="stat"><span>Tamamlanan</span><b id="dn">–</b></div>
+  </div>
+
+  <div id="alerts"></div>
+
+  <div class="two" id="bugun">
+    <div class="card"><h2>Şimdi ne yapmalıyım?</h2><div id="now"></div></div>
+    <div class="card">
+      <h2>Odak sayacı</h2>
+      <div class="mode" id="tmode">Odak</div>
+      <div class="timer" id="tdisp">50:00</div>
+      <div class="btns"><button class="b p" id="tgo" type="button">Başlat</button><button class="b" id="trs" type="button">Sıfırla</button></div>
+      <div class="btns">
+        <button class="b" data-m="50" type="button">Odak 50</button><button class="b" data-m="25" type="button">Odak 25</button>
+        <button class="b" data-m="10" data-br="1" type="button">Mola 10</button><button class="b" data-m="15" data-br="1" type="button">Mola 15</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="plan">
+    <h2>Günlük plan</h2>
+    <div class="tabs" id="tabs"></div>
+    <div id="day"></div>
+  </div>
+
+  <div class="card" id="dersler">
+    <h2>Dersler: hangisine ne kadar süre, finalde kaç almalısın?</h2>
+    <div class="sub" style="margin-bottom:12px">Yıl içi notunu (YİD) değiştirirsen gereken final notu güncellenir. Süreler, gereken final notuna göre dağıtıldı.</div>
+    <div class="cg" id="cg"></div>
+  </div>
+
+  <div class="card" id="sinav">
+    <h2>Final tarihleri</h2>
+    <div class="sub" style="margin-bottom:12px">Tarihler belli olunca buraya gir; geri sayım ve gün planındaki sınav işareti buna göre çalışır. Sonra bana yaz, planı sınav sırana göre kaydırayım.</div>
+    <div class="exl" id="exl"></div>
+  </div>
+
+  <div class="two" id="defter">
+    <div class="card">
+      <h2>Formül kağıdı ve hata defteri</h2>
+      <select id="nsel" aria-label="Ders seç"></select>
+      <textarea id="ntx" placeholder="Formüller, yanlış yaptığın sorular, hocanın vurguladıkları..."></textarea>
+      <div class="sub" style="margin-top:6px">Otomatik kaydedilir ♡</div>
+    </div>
+    <div class="card" id="yontem">
+      <h2>Nasıl çalışıyoruz?</h2>
+      <ul class="rules">
+        <li><b>Önce çıkmış soru.</b> Sayısal Elektronik ve Sayısal Haberleşme'de eski sorular sitede var; konuyu bitirmeden soruyu dene.</li>
+        <li><b>Blurting.</b> Bir bölümü oku, kapat, aklında kalanı kağıda dök. Eksikleri kırmızıyla tamamla, sonraki tekrarda sadece kırmızılara bak.</li>
+        <li><b>Feynman.</b> Takıldığın yeri hiç bilmeyen birine sesli anlat. Takıldığın cümle, eksik olan yerdir.</li>
+        <li><b>Blok sonu 30 saniye.</b> Notları kapat, bloğun en önemli 1–2 fikrini söyle.</li>
+        <li><b>Aralıklı tekrar.</b> Her ders birkaç güne yayıldı. Bir dersi tek günde bitirmeye çalışma.</li>
+        <li><b>50/10 odak.</b> Telefon başka odada, bloklar arası mola atlanmaz.</li>
+        <li><b>Sınavdan önceki gün yeni konu yok.</b> Formül kağıdı, hata defteri, orta zorlukta soru.</li>
+        <li><b>Uyku pazarlık konusu değil.</b> 23:30'da uyku, uykusuz saat ertesi günü götürür.</li>
+      </ul>
+      <button class="b" id="rst" type="button" style="margin-top:14px">İşaretleri sıfırla</button>
+    </div>
+  </div>
+  <footer>İşaretlerin, notların ve tarihlerin bu tarayıcıda saklanır ♡ · Ders bilgileri EgeDers notlarından alındı</footer>
+</div>
+
+<script>
+/* ---- Dersler ---- */
+const C={
+ AE:{n:'Analog Elektronik II',h:'Şerife Çamcı',yid:50,yw:.4,min:45,
+  rule:'Giriş slaytı: yıl içi %40 (ara sınav %60, uygulama/ödev/quiz %40), final %60. Final notu en az 45, baraj 60. Uygulamadan kalan FF alır.',
+  note:'YİD tahmini: ara sınav 20 + uygulama ~95. Uygulama notu sisteme girilince kutuya gerçek YİD\'ni yaz.',
+  topics:['Transistör çalışma bölgeleri, anahtar ve yükselteç (h2-1)','Küçük işaret DC ve AC analiz (h3-1)','Yükselteç sınıfları A, B, AB, C, D','Opamp girişi + eviren yükselteç','Evirmeyen yükselteç','Toplayıcı devreler','Çıkarıcı ve karşılaştırıcı','Türev ve integral devreleri','Osilatörler 1: üçgen ve kare dalga','Osilatörler 2: Colpitts, Hartley, Armstrong, 555','Filtreler: aktif/pasif, AG, YG, BG, BD','Gerilim regülatörlü güç kaynakları (ders planında 14. hafta)']},
+ SH:{n:'Sayısal Haberleşme',h:'M. Berkant Selek',yid:50,yw:.4,
+  rule:'Yıl içi/final oranı slaytlarda yok; %40/%60 varsayıldı. Sitede 2 eski çıkmış soru dosyası var.',
+  topics:['Örnekleme teoremi','PAM (darbe genlik modülasyonu)','PCM: bit hızı, kuantalama, blok şema','PWM','DPCM ve delta modülasyonu','ASK ve FSK','PSK karşılaştırma ve AGF','Eski çıkmış soruları çöz (2 dosya)']},
+ ME:{n:'Mesleki İngilizce',h:'Seyhan Coşkun',yid:70,yw:.4,
+  rule:'Oran varsayıldı (%40/%60). Kaynaklar: English for Electrical Engineers kitabı, English for Telecommunications and Radioelectronics, FSO PS sunumu, dönem sunumu.',
+  topics:['English for Electrical Engineers: ünite kelimeleri ve metinler','English for Telecommunications and Radioelectronics','FSO PS (201705) metni','Dönem sunumu (Semester Presentation)','Kelime listesi: kendi çıkardığın terimler']},
+ SE:{n:'Sayısal Elektronik',h:'M. Berkant Selek',yid:80,yw:.4,
+  rule:'Oran varsayıldı (%40/%60). Sitede eski sınav ve eski final soruları var; önce onlara bak.',
+  topics:['Sayısal bilgisayar blok şeması','Sayı tabanları','İkili kodlar','Boole cebri','Kanonik ve standart formlar','Karnaugh haritası 1 ve 2','Dikkate alınmayan durumlar, VE-DEĞİL / VEYA-DEĞİL','7 parçalı gösterge','RAM, ROM, PLA','Eski sınav ve final sorularını çöz']},
+ KY:{n:'Kalite Yönetim Sistemleri',h:'Cevahir Bozoğlu',yid:85,yw:.4,
+  rule:'Oran varsayıldı (%40/%60). 7 doküman var.',
+  topics:['Kalitenin tanımı','Kaliteyle ilgili kavramlar','Kaliteye ulaşma aşamaları, etkileyen faktörler, hizmet kalitesi, KYS süreçleri, kalite planlaması','Kalite maliyeti','Kalite maliyetleri','Ford ve Toyota üretim sistemi','Kalite iyileştirme teknikleri']},
+ MI:{n:'Mikrodenetleyiciler',h:'Doç. Dr. Mustafa Engin',yid:40,yw:.5,
+  rule:'Ders tanıtım slaytı: ara sınav %50, quiz %10, ödev %10, deney %30. Yıl içi %50, final %50. Deney ortalaması 60 altındaysa finale girilmez (FF). 3\'ten fazla deneye girmeyen devamsız kalır.',
+  note:'YİD tahmini 40: ara sınav 0, deney ~100 (30 puan), quiz+ödev yarı yarıya (10 puan). Quiz ve ödev girilince gerçek YİD\'ni yaz. Hepsi sıfırsa final ~90, hepsi tam ise ~70 gerekir.',
+  topics:['B1 Mikroişlemcinin gelişimi','B2 Mikroişlemcinin yapısı','B3 Mikrodenetleyici mimarisi','B4 ARM Cortex-M','B5 Gömülü C','B6 Programda hata ayıklama','B7 GPIO kullanımı','B8 GPIO ile gösterge, dot matris','B9 Sistem zamanlayıcısı','B10 Kesmeler','B11 Seri haberleşme (UART)']},
+ AV:{n:'Aviyonik Sistemler',h:'Şerife Çamcı',yid:95,yw:.4,
+  rule:'Oran varsayıldı (%40/%60). Ders planı 5 ünite: otouçuş, haberleşme ve seyrüsefer, elektrik gücü, elektronik aletler, entegre modüler aviyonik.',
+  topics:['Hafta 1: giriş','Hafta 2: otopilot','Hafta 3: uçuş kontrol yüzeyleri','Otopilot birimleri','Elektronik aletler: gyroscopic','Elektronik aletler: pitot-statik','Elektronik alet sistemleri 2026','Aviyonik haberleşme 2026','AC ve DC elektrik gücü']},
+ DA:{n:'Doğru Akım Devre Analizi',h:'Seyhan Coşkun',yid:98,yw:.4,
+  rule:'Oran varsayıldı (%40/%60). Notlar: giriş + soru çözümleri 0.a–6 (PDF).',
+  topics:['Giriş ve temel kavramlar (Konu 1–2)','Konu 3–4 soru çözümleri','Konu 5–6 soru çözümleri','Konu 7–9','Konu 10–13 alıştırmaları']},
+ PR:{n:'Programlama',h:'Volkan Sözeri',yid:100,yw:.4,
+  rule:'Oran varsayıldı (%40/%60). Notlar Python: ders notları PDF.',
+  topics:['Algoritma ve programlamaya giriş (tüm ders notları)','Liste, demet, küme, sözlük (2–5. hafta)','Matematik fonksiyonları (6. hafta)','String fonksiyonları (8–10. hafta)']},
+ AH:{n:'Analog Haberleşme',h:'Seyhan Coşkun',yid:100,yw:.4,
+  rule:'Oran varsayıldı (%40/%60). Ders notu 102 sayfa, 12 bölüm.',
+  topics:['Haberleşme sistemleri, haber işareti işlemleri','Frekans spektrumu, Fourier analizi','Gürültü analizi','Frekans çarpma ve sentezleyiciler','Modülasyon kavramı ve çeşitleri','Genlik modülasyonu ve devreleri','Genlik demodülasyonu devreleri','Frekans modülasyonu ve devreleri','Frekans demodülasyonu devreleri','Faz kilitlemeli döngü (PLL)']},
+ EI:{n:'Etkili İletişim Teknikleri',h:'Umut Erdem',yid:null,yw:.4,
+  rule:'EgeDers\'te ders notu yok, notun da girilmemiş. Sınav biçimini hocaya veya arkadaşlarına sor.',
+  topics:['Derste işlenenlerin kendi notların','İletişimin temel kavramları']}
+};
+const ORDER=['AE','SH','ME','SE','MI','KY','AV','DA','PR','AH','EI'];
+const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const col=k=>`var(--c-${k})`;
+const mix=(k,p)=>`color-mix(in srgb, var(--c-${k}) ${p}%, transparent)`;
+const CHEER=['Bugün de yapabilirsin ♡','Küçük adımlar, büyük notlar ♡','Bir blok daha, sonra mola ♡','Önce çıkmış soru, sonra konu ♡','Kendinle gurur duy, devam ♡','Su içmeyi unutma ♡','Yazamadığın yer, çalışacağın yer ♡'];
+
+/* ---- Günlük plan ----  [ders, görev] ; slotlar sırayla dolar */
+const WD=[['17:30','19:00'],['19:45','21:15'],['21:30','22:30']];
+const WE=[['09:30','11:00'],['11:15','12:45'],['14:00','15:30'],['15:45','17:15'],['19:30','21:00'],['21:15','22:15']];
+const FD=[['16:30','17:30','Okuldan dönüş, atıştır, dinlen'],['19:00','19:45','Akşam yemeği'],['22:30','23:30','Ekranı kapat, yarını hazırla. 23:30 uyku']];
+const FE=[['08:30','09:30','Uyan, kahvaltı'],['12:45','14:00','Öğle yemeği + 20 dk yürüyüş'],['17:15','19:30','Mola, akşam yemeği'],['22:15','23:30','Ekranı kapat. 23:30 uyku']];
+const D=[
+{d:'2026-12-19',s:'Cmt 19',l:'Cumartesi 19 Aralık',t:'Hafta sonu, tam gün',we:1,b:[
+ ['AE','Transistör çalışma bölgeleri + küçük işaret DC/AC analiz (h2-1, h3-1). Okurken "bu neden böyle?" diye sor'],
+ ['AE','Yükselteç sınıfları A, B, AB, C, D: iletim açısı, verim, kullanım yeri tablosu yap'],
+ ['SH','Örnekleme teoremi + PAM. Nyquist koşulunu kendi cümlenle anlat'],
+ ['SH','PCM: bit hızı, kuantalama adımı, blok şema. Eski çıkmış soru dosyasından PCM sorularını çöz'],
+ ['SE','Sayı tabanları + ikili kodlar: dönüşüm örneklerini ezberden yap'],
+ ['MI','B1 Mikroişlemcinin gelişimi: kapat, sırayla anlat']],
+ x:'İlk gün yoğun görünür ama hedef sadece Analog Elektronik II ve Sayısal Haberleşme ana iskeleti.'},
+{d:'2026-12-20',s:'Paz 20',l:'Pazar 20 Aralık',t:'Hafta sonu, tam gün',we:1,b:[
+ ['SH','PWM + DPCM ve delta modülasyonu: sorun ve çözümü yaz'],
+ ['SH','ASK, FSK, PSK karşılaştırma + AGF. Dalga şekillerini ezberden çiz'],
+ ['ME','English for Electrical Engineers: ilk üniteler, kelimeleri çıkar, metinleri çevir'],
+ ['AE','Opamp giriş + eviren yükselteç: Av = −Rf/Ri, çıkış sinyali çizimi, 3 örnek'],
+ ['MI','B2 Mikroişlemcinin yapısı: ALU, yazaçlar, yollar'],
+ ['KY','Kalitenin tanımı + kaliteyle ilgili kavramlar. Tanımları kendi cümlenle yaz']]},
+{d:'2026-12-21',s:'Pzt 21',l:'Pazartesi 21 Aralık',t:'Okul günü',b:[
+ ['AE','Evirmeyen yükselteç + toplayıcı devreler: örnekleri tek tek çöz'],
+ ['SE','Boole cebri + kanonik/standart formlar'],
+ ['KY','Kaliteye ulaşma aşamaları, faktörler, hizmet kalitesi, KYS süreçleri, kalite planlaması']],
+ x:'Okuldan geç çıkarsan ilk bloğu kısalt, yemek molasını atlama.'},
+{d:'2026-12-22',s:'Sal 22',l:'Salı 22 Aralık',t:'Okul günü',b:[
+ ['SH','Eski çıkmış soruları çöz (2 dosya), yanlışları deftere yaz'],
+ ['MI','B3 Mikrodenetleyici mimarisi: mikrodenetleyici ve mikroişlemci farkı'],
+ ['MI','B3 pekiştirme: mikrodenetleyici/mikroişlemci karşılaştırma tablosu + gömülü sistem tanımı']]},
+{d:'2026-12-23',s:'Çar 23',l:'Çarşamba 23 Aralık',t:'Okul günü',b:[
+ ['AE','Çıkarıcı + karşılaştırıcı devreler: çıkış sinyali çizimli 3 soru'],
+ ['ME','English for Telecommunications and Radioelectronics: ilk bölümler, çeviri + kelime'],
+ ['AV','Hafta 1–3: giriş, otopilot, uçuş kontrol yüzeyleri. Kapat, kendine anlat']]},
+{d:'2026-12-24',s:'Per 24',l:'Perşembe 24 Aralık',t:'Okul günü',b:[
+ ['SE','Karnaugh haritası 1–2 + dikkate alınmayan durumlar: 5 soru'],
+ ['SH','PCM + PSK karışık 3 soru, süre tutarak'],
+ ['DA','Giriş + soru çözümleri 0.a–1.c: çözümü kapat, soruyu kendin çöz']]},
+{d:'2026-12-25',s:'Cum 25',l:'Cuma 25 Aralık',t:'Okul günü',b:[
+ ['AE','Türev, integral devreleri + osilatörler 1 (üçgen/kare dalga)'],
+ ['MI','B4 ARM Cortex-M: M0/M3/M4 farkları, profiller'],
+ ['AH','Ders notu 1–3. bölüm: haberleşme sistemleri, Fourier, gürültü']],
+ x:'Hafta sonu öncesi: bu hafta işaretlediğin bloklara bak, eksik varsa yarına taşı.'},
+{d:'2026-12-26',s:'Cmt 26',l:'Cumartesi 26 Aralık',t:'Hafta sonu, tam gün',we:1,b:[
+ ['AE','Osilatörler 2: Colpitts, Hartley, Armstrong, 555. Devre çizimleri ezberden'],
+ ['AE','Filtreler: aktif/pasif, alçak/yüksek geçiren, band geçiren/durduran'],
+ ['AH','Ders notu 4–7. bölüm: frekans çarpma, modülasyon, genlik modülasyonu ve devreleri'],
+ ['AH','Ders notu 8–12. bölüm: demodülasyon, frekans modülasyonu, PLL'],
+ ['KY','Kalite maliyeti, kalite maliyetleri, Ford ve Toyota, iyileştirme teknikleri'],
+ ['EI','Derste işlenenleri toparla; sınav biçimini hocaya/arkadaşına sor']]},
+{d:'2026-12-27',s:'Paz 27',l:'Pazar 27 Aralık',t:'Hafta sonu, tam gün',we:1,b:[
+ ['SE','7 parçalı gösterge, RAM/ROM/PLA + sayısal bilgisayar blok şeması'],
+ ['SE','Eski sınav ve eski final sorularını çöz, yanlışlar deftere'],
+ ['PR','Liste, demet, küme, sözlük: notlardaki kodları kâğıtta yaz, sonra çalıştır'],
+ ['PR','Matematik ve string fonksiyonları + karışık soru'],
+ ['MI','B5 Gömülü C + B6 hata ayıklama + B7 GPIO'],
+ ['AV','Otopilot birimleri + gyroscopic aletler']]},
+{d:'2026-12-28',s:'Pzt 28',l:'Pazartesi 28 Aralık',t:'Okul günü',b:[
+ ['AE','Güç kaynakları/regülatör + hafta 4–11 karışık deneme sorusu'],
+ ['SH','Kendine deneme: 4 soru, kapalı kitap, 60 dk'],
+ ['DA','Soru çözümleri 2–4: soruları çözümü kapatarak çöz']]},
+{d:'2026-12-29',s:'Sal 29',l:'Salı 29 Aralık',t:'Okul günü',b:[
+ ['MI','B8–B11: gösterge, sistem zamanlayıcısı, kesmeler, UART'],
+ ['ME','FSO PS metni + dönem sunumu: çeviri ve kelimeler'],
+ ['KY','7 dokümanın her birinden 3 satırlık cevap kartı yaz']]},
+{d:'2026-12-30',s:'Çar 30',l:'Çarşamba 30 Aralık',t:'Okul günü',b:[
+ ['AV','Elektronik alet sistemleri 2026 + aviyonik haberleşme 2026'],
+ ['AE','DENEME: hafta 1–14 karışık 5 soru, kapalı kitap, sonra kontrol'],
+ ['AH','Genlik modülasyonu, Fourier ve gürültü soru kalıpları']]},
+{d:'2026-12-31',s:'Per 31',l:'Perşembe 31 Aralık',t:'Okul günü',b:[
+ ['SE','DENEME: eski finalden süre tutarak 5 soru'],
+ ['DA','Soru çözümleri 6 + Konu 10–13 alıştırmaları'],
+ ['SH','Formül kağıdı: bit hızı, q, kayıt süresi, PSK genliği']],
+ x:'Yılbaşı gecesi: planı koru ama 22:30\'da bırak, sonra rahatça kutla ♡'},
+{d:'2027-01-01',s:'Cum 1',l:'Cuma 1 Ocak',t:'Resmî tatil, tam gün',we:1,b:[
+ ['ME','Dört kaynaktan birer metin: baştan çevir, bilemediğin kelimeleri işaretle'],
+ ['MI','Mikrodenetleyiciler: hata defteri + B1–B4 ödev soruları, kapalı kitap tur'],
+ ['ME','Kelime listesi + 2 metni baştan çevir'],
+ ['SH','DENEME 2: 4 soru, 60 dk, kapalı kitap'],
+ ['AV','AC ve DC elektrik gücü + hızlı tekrar kartları'],
+ ['PR','10 "çıktısı ne?" sorusu + 3 kod yazma sorusu']]},
+{d:'2027-01-02',s:'Cmt 2',l:'Cumartesi 2 Ocak',t:'Hafta sonu, son tur',we:1,b:[
+ ['AE','Son tur: formül kağıdı + hata defteri + 2 orta soru'],
+ ['SH','Son tur: PCM, PSK hesapları + blok şemaları ezberden çiz'],
+ ['SE','Son tur: tabanlar, Karnaugh, eski sorulardan hatalılar'],
+ ['KY','Cevap kartları, kapalı kartla: bilemediklerini işaretle'],
+ ['MI','Son tur: işaretlediğin sorular'],
+ ['EI','Kısa tekrar, notlarını gözden geçir']]},
+{d:'2027-01-03',s:'Paz 3',l:'Pazar 3 Ocak',t:'Sınav arifesi: yeni konu yok',we:1,short:1,b:[
+ ['AE','Sadece formül kağıdı + hata defteri'],
+ ['SH','Sadece formül kağıdı + hata defteri'],
+ ['MI','Hızlı tur: kartlar ve işaretli sorular'],
+ ['SE','Hızlı tur: tabanlar ve tümleyenler']],
+ x:'Sınav tarihleri belli olunca ilk sınavın dersini bu günün sonuna ekle. Çanta: kimlik, kalem, hesap makinesi. 22:30 uyku.'}
+];
+/* 4–22 Ocak: final ve bütünleme dönemi (dersler sınav tarihine göre otomatik dolar ya da sen seçersin) */
+(function(){const GA=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],GS=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+ for(let g=4;g<=22;g++){const dt=new Date(Date.UTC(2027,0,g,12));const w=dt.getUTCDay(),we=(w===0||w===6)?1:0,fin=g<=15;
+  const n=we?4:3,b=[];for(let i=0;i<n;i++)b.push([fin?'AUTO':'BUT','']);
+  D.push({d:'2027-01-'+String(g).padStart(2,'0'),s:GS[w]+' '+g,l:GA[w]+' '+g+' Ocak',t:fin?'Final dönemi: sınav günü ve arife çalışması':'Bütünleme dönemi',we,ext:1,b,
+   x:g===4?'Finaller bugün başlıyor. Sınavı olan günde sınavdan sonraki blokları yap, sınavdan önce sadece formül kağıdına bak.':g===16?'Final dönemi bitti. Bütünlemeye kalan dersler için blokların dersini kendin seç; sınavı olmayan dersleri çalışma.':''});}
+})();
+/* Bloklara zaman ve id ver */
+D.forEach(d=>{const slots=d.we?WE:WD;d.blocks=d.b.map((b,j)=>({id:d.d+'_'+j,s:slots[j][0],e:slots[j][1],k:b[0],t:b[1],date:d.d,ext:!!d.ext}));
+ const fr=(d.we?FE:FD);d.rows=[...d.blocks.map(b=>({...b,study:1})),...fr.map(f=>({s:f[0],e:f[1],k:'m',t:f[2]}))].sort((a,b)=>a.s<b.s?-1:1);
+ if(d.short)d.rows=d.rows.filter(r=>r.study||r.s>='19:00'&&r.s!=='19:30'||r.s==='08:30'||r.s==='12:45');});
+
+/* ---- Yardımcılar ---- */
+const $=id=>document.getElementById(id);
+const toM=s=>+s.slice(0,2)*60+ +s.slice(3);
+const hh=m=>(Math.round(m/6)/10).toLocaleString('tr-TR')+' sa';
+const key=n=>n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let P=load('final_ders',{}),S=load('final_isaret',{}),N=load('final_not',{}),T=load('final_konu',{}),Y=load('final_yid',{}),X=load('final_tarih',{});
+const START=new Date('2027-01-04T00:00:00+03:00');
+const FIRST_DAY=new Date('2026-12-19T00:00:00+03:00');
+const todayIdx=()=>D.findIndex(d=>d.d===key(new Date()));
+let sel=todayIdx();if(sel<0)sel=new Date()<FIRST_DAY?0:D.length-1;
+const examD0=k=>X[k]?new Date(X[k]+':00+03:00'):null;
+function rk(b){if(b.id in P)return P[b.id];if(b.k==='AUTO'){const end=new Date(b.date+'T'+b.e+':00+03:00');const ex=ORDER.filter(k=>examD0(k)&&examD0(k)>end).sort((a,c)=>examD0(a)-examD0(c))[0];return ex||''}return b.k==='BUT'?'':b.k}
+function txt(b){if(!b.ext)return b.t;const k=rk(b);
+ if(b.k==='BUT')return k?`Bütünleme hazırlığı: ${C[k].n}. Hata defteri, çıkmış sorular, konu takibinde boş kalan başlıklar`:'Bütünlemeye kaldığın dersi seç. Hata defteri ve çıkmış sorularla çalış';
+ if(!k)return 'Sınav tarihlerini girince bu blok sıradaki sınavın dersiyle dolar. İstersen dersi kendin seç';
+ const hrs=(examD0(k)-new Date(b.date+'T'+b.s+':00+03:00'))/36e5;
+ return hrs<=30?`Sınav arifesi: ${C[k].n}. Sadece formül kağıdı, hata defteri ve orta zorlukta soru, yeni konu yok`:`${C[k].n}: konu takibinde boş kalanlar, sonra hata defterinden soru çöz`}
+const bcol=(k,p)=>k?mix(k,p):`color-mix(in srgb, var(--acc2) ${p}%, transparent)`;
+const yidOf=k=>(k in Y)?Y[k]:C[k].yid;
+const needOf=k=>{const y=yidOf(k);if(y===null||y===undefined||y==='')return null;return (60-C[k].yw*y)/(1-C[k].yw)};
+const planMin=k=>{let m=0;D.forEach(d=>d.blocks.forEach(b=>{if(b.k===k)m+=toM(b.e)-toM(b.s)}));return m};
+const examD=k=>X[k]?new Date(X[k]+':00+03:00'):null;
+
+/* ---- Tema ---- */
+function themeLabel(){const a=document.documentElement.getAttribute('data-theme');const dark=a?a==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);$('theme').textContent=dark?'☀ Açık tema':'☾ Koyu tema'}
+try{const t=localStorage.getItem('final_tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}
+$('theme').onclick=()=>{const a=document.documentElement.getAttribute('data-theme');const cur=a||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const t=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('final_tema',t)}catch(e){}themeLabel()};
+themeLabel();
+$('cheer').textContent=CHEER[new Date().getDate()%CHEER.length];
+
+/* ---- Uyarılar ---- */
+function alerts(){
+ $('alerts').innerHTML=`
+ <div class="alert bad"><span>⚠</span><div><b>Mikrodenetleyiciler.</b> Ara sınavın 0 olduğu için yıl içi en fazla 50 olabilir; finalde yaklaşık 70–90 gerekiyor. Quiz ve ödev notların girilince YİD kutusuna yaz. Deney ortalaman 60'ın altına düşmemeli, yoksa finale giremezsin.</div></div>
+ <div class="alert"><span>✎</span><div><b>Analog Elektronik II.</b> Slayta göre uygulamadan kalan FF alıyor ve final en az 45 olmalı. Uygulama notu henüz girilmemiş; girilince YİD kutusunu güncelle.</div></div>`;
+}
+
+/* ---- Sekmeler ve gün ---- */
+function dayPct(d){const t=d.blocks.length;const n=d.blocks.filter(b=>S[b.id]).length;return t?n/t:0}
+function tabs(){
+ const ti=todayIdx();
+ $('tabs').innerHTML=D.map((d,i)=>`<button class="tab ${i===sel?'on':''} ${i===ti?'td':''}" data-i="${i}" type="button">${d.s}${examToday(d).length?' ★':''}<small>${hh(d.blocks.reduce((a,b)=>a+toM(b.e)-toM(b.s),0))}</small><i class="dp" style="transform:scaleX(${dayPct(d)})"></i></button>`).join('');
+ const on=$('tabs').querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});
+}
+function examToday(d){return Object.keys(C).filter(k=>X[k]&&X[k].slice(0,10)===d.d)}
+function day(){
+ const d=D[sel],ti=todayIdx(),n=new Date(),nm=n.getHours()*60+n.getMinutes();let sm=0,r='';
+ const ex=examToday(d);
+ d.rows.forEach(b=>{
+  const c=C[b.k],tm=b.s+'–'+b.e,cur=sel===ti&&nm>=toM(b.s)&&nm<toM(b.e);
+  if(b.study&&b.ext){sm+=toM(b.e)-toM(b.s);const kk=rk(b),sv=(b.id in P)?P[b.id]:(b.k==='AUTO'?'auto':'');
+   r+=`<div class="row ${S[b.id]?'done':''} ${cur?'cur':''}"><div class="tm">${tm}</div>
+   <div class="blk" style="background:${bcol(kk,12)};border-color:${bcol(kk,40)};cursor:default"><input type="checkbox" data-id="${b.id}" ${S[b.id]?'checked':''} aria-label="Tamamlandı">
+   <span style="flex:1"><small style="color:${kk?col(kk):'var(--acc)'}"><select data-p="${b.id}" aria-label="Bu bloğun dersi" style="width:auto;max-width:100%;padding:2px 8px;font-size:12px;font-weight:800">${b.k==='AUTO'?'<option value="auto"'+(sv==='auto'?' selected':'')+'>Otomatik (sıradaki sınav)</option><option value=""'+(sv===''?' selected':'')+'>Ders seçme</option>':'<option value=""'+(sv===''?' selected':'')+'>Ders seç</option>'}${ORDER.map(c=>`<option value="${c}"${sv===c?' selected':''}>${C[c].n}</option>`).join('')}</select><em>${hh(toM(b.e)-toM(b.s))}</em></small><span class="tx">${txt(b)}</span></span></div></div>`;
+  }else if(b.study){sm+=toM(b.e)-toM(b.s);
+   r+=`<div class="row ${S[b.id]?'done':''} ${cur?'cur':''}"><div class="tm">${tm}</div>
+   <label class="blk" style="background:${mix(b.k,12)};border-color:${mix(b.k,40)}"><input type="checkbox" data-id="${b.id}" ${S[b.id]?'checked':''}>
+   <span><small style="color:${col(b.k)}">${c.n}<em>${hh(toM(b.e)-toM(b.s))}</em></small><span class="tx">${b.t}</span></span></label></div>`;
+  }else r+=`<div class="row ${cur?'cur':''}"><div class="tm">${tm}</div><div class="oth">${b.t}</div></div>`;
+ });
+ const exTxt=ex.map(k=>`<div class="row"><div class="tm">${X[k].slice(11)}</div><div class="oth exam">♡ ${C[k].n.toUpperCase()} FİNALİ ♡</div></div>`).join('');
+ $('day').innerHTML=`<div class="dayhead"><div><b>${d.l}</b>${sel===ti?' <span class="pill on">Bugün ♡</span>':''}<div class="sub">${d.t}</div></div><span class="pill">${hh(sm)} çalışma</span></div>${exTxt}${r}${d.x?`<div class="bonus"><b>Not ♡</b> ${d.x}</div>`:''}`;
+}
+
+/* ---- Ders kartları ---- */
+function tierOf(nd){if(nd===null)return['Belirsiz',''];if(nd>=60)return['Yüksek öncelik','bad'];if(nd>=45)return['Orta öncelik','warn'];return['Rahat','ok']}
+function cards(){
+ const tot=ORDER.reduce((a,k)=>a+planMin(k),0);
+ $('cg').innerHTML=ORDER.map(k=>{
+  const c=C[k],nd=needOf(k),[tl,tc]=tierOf(nd),pm=planMin(k),y=yidOf(k);
+  const tp=c.topics,dn=tp.filter((_,i)=>T[k+'_'+i]).length;
+  const ndTxt=nd===null?'–':(nd<=0?'0 (zaten geçtin)':'~'+Math.ceil(nd));
+  const warn=nd!==null&&nd>100?'<div class="sub" style="color:var(--bad);margin-top:4px">100 üstü çıkıyor: YİD yükselmeden finalle geçmek zor.</div>':'';
+  return `<div class="cc" style="border-color:${mix(k,45)};background:${mix(k,6)}">
+   <h3><span style="color:${col(k)}">${c.n}</span><span class="pill ${tc}">${tl}</span></h3>
+   <div class="meta">${c.h} · planda ${hh(pm)} (%${Math.round(pm/tot*100)})</div>
+   <div class="calc">
+    <div><label for="y_${k}">Yıl içi notu (YİD)</label><input type="number" id="y_${k}" data-y="${k}" min="0" max="100" step="1" value="${y===null||y===undefined?'':y}" placeholder="girilmedi"></div>
+    <div><label>Yıl içi / final</label><div class="need" style="padding:6px 10px"><span class="num">%${Math.round(c.yw*100)} / %${Math.round((1-c.yw)*100)}</span></div></div>
+   </div>
+   <div class="need"><span>Geçmek için finalde gereken</span><b class="num" style="color:${col(k)}">${ndTxt}</b></div>${warn}
+   ${c.min?`<div class="sub" style="margin-top:4px">Final en az ${c.min} olmalı.</div>`:''}
+   <div class="bar"><i style="width:${pm/tot*100*3}%;max-width:100%;background:${col(k)}"></i></div>
+   <div class="pt num">Konu ilerlemesi: ${dn}/${tp.length}</div>
+   <ul class="topics">${tp.map((t,i)=>`<li class="${T[k+'_'+i]?'dn':''}"><label><input type="checkbox" data-t="${k}_${i}" ${T[k+'_'+i]?'checked':''}><span>${t}</span></label></li>`).join('')}</ul>
+   <div class="rule">${c.rule}${c.note?'<br><b style="color:var(--warn)">'+c.note+'</b>':''}</div>
+  </div>`}).join('');
+}
+
+/* ---- Sınav tarihleri ---- */
+function exl(){
+ $('exl').innerHTML=ORDER.map(k=>{const dt=examD(k),n=new Date();let cd='Tarih girilmedi';
+  if(dt){const ms=dt-n;cd=ms<0?'Geçti':Math.floor(ms/864e5)+' gün '+Math.floor(ms%864e5/36e5)+' sa kaldı'}
+  return `<div class="exi" style="border-color:${mix(k,45)};background:${mix(k,10)}"><b style="color:${col(k)}">${C[k].n}</b>
+  <input type="datetime-local" id="x_${k}" data-x="${k}" value="${X[k]||''}" aria-label="${C[k].n} final tarihi"><span class="cdn num">${cd}</span></div>`}).join('');
+}
+function stats(){
+ let t=0,dn=0;D.forEach(d=>d.blocks.forEach(b=>{if(b.ext)return;const m=toM(b.e)-toM(b.s);t+=m;if(S[b.id])dn+=m}));
+ $('tot').textContent=hh(t);$('dn').textContent='%'+Math.round(dn/t*100);
+ const n=new Date(),ex=ORDER.filter(k=>examD(k)&&examD(k)>n).sort((a,b)=>examD(a)-examD(b))[0];
+ const target=ex?examD(ex):START;
+ if(n<target){const ms=target-n;$('cd').textContent=Math.floor(ms/864e5)+' gün '+Math.floor(ms%864e5/36e5)+' sa'}else $('cd').textContent=ex?'Başladı':'Başladı ♡';
+ $('nxn').textContent=ex?C[ex].n.split(' ').slice(0,2).join(' '):'4 Ocak';
+ $('nxn').style.color=ex?col(ex):'';$('nxn').style.fontSize=ex?'16px':'';
+}
+function now(){
+ const n=new Date(),ti=todayIdx(),nm=n.getHours()*60+n.getMinutes();
+ const lbl=b=>(C[b.k]?C[b.k].n+': ':'')+b.t;
+ const fx=b=>b.study&&b.ext?{...b,k:rk(b),t:txt(b)}:b;
+ if(ti<0){$('now').innerHTML=n<FIRST_DAY?'<div class="now-main">Program yarın başlıyor ♡</div><div class="sub">Cumartesi ilk blok 09:30. Bu gece 23:30\'da yat.</div>':'<div class="now-main">Plan bitti ♡</div><div class="sub">Sınavlarda başarılar, emeğinin karşılığını alacaksın.</div>';return}
+ const rows=D[ti].rows.map(fx),cur=rows.find(b=>nm>=toM(b.s)&&nm<toM(b.e)),nx=rows.find(b=>toM(b.s)>nm&&b.study);
+ let h='';
+ if(cur)h+=`<div class="sub">Şu an (${cur.s}–${cur.e})</div><div class="now-main" style="color:${C[cur.k]?col(cur.k):'var(--tx)'}">${lbl(cur)}</div>`;
+ else if(nm>=toM('23:30')||nm<toM('06:30'))h+='<div class="now-main">Uyku zamanı ♡</div><div class="sub">Uykusuz çalışma ertesi günü götürür.</div>';
+ else h+='<div class="now-main">Mola ♡</div><div class="sub">Su iç, biraz hareket et.</div>';
+ if(nx)h+=`<div class="now-next">Sıradaki ${nx.s}: ${lbl(nx)}</div>`;
+ $('now').innerHTML=h;
+}
+
+/* ---- Sayaç ---- */
+let tLen=50*60,tLeft=tLen,tRun=null,tBreak=false;
+function tShow(){const m=String(Math.floor(tLeft/60)).padStart(2,'0'),s=String(tLeft%60).padStart(2,'0');$('tdisp').textContent=m+':'+s;$('tmode').textContent=tBreak?'Mola zamanı ♡':'Odak';document.title=tRun?(m+':'+s+' · '+(tBreak?'Mola':'Odak')):"Güzin'in final programı"}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach((t,i)=>{const o=a.createOscillator();o.frequency.value=[784,988,1175][i];o.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.18)})}catch(e){}}
+function tStop(){clearInterval(tRun);tRun=null;$('tgo').textContent='Başlat'}
+$('tgo').onclick=()=>{if(tRun){tStop();tShow();return}$('tgo').textContent='Duraklat';tRun=setInterval(()=>{tLeft--;if(tLeft<=0){tStop();beep();tBreak=!tBreak;tLen=(tBreak?10:50)*60;tLeft=tLen}tShow()},1000);tShow()};
+$('trs').onclick=()=>{tStop();tLeft=tLen;tShow()};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{tStop();tBreak=!!b.dataset.br;tLen=b.dataset.m*60;tLeft=tLen;tShow()});
+
+/* ---- Not defteri ve olaylar ---- */
+$('nsel').innerHTML=ORDER.map(k=>`<option value="${k}">${C[k].n}</option>`).join('');
+const nLoad=()=>{$('ntx').value=N[$('nsel').value]||''};
+$('nsel').onchange=nLoad;
+$('ntx').oninput=()=>{N[$('nsel').value]=$('ntx').value;store('final_not',N)};
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;sel=+b.dataset.i;tabs();day()};
+$('day').onchange=e=>{const pid=e.target.dataset.p;if(pid){const v=e.target.value;if(v==='auto')delete P[pid];else P[pid]=v;store('final_ders',P);day();return}const id=e.target.dataset.id;if(!id)return;S[id]=e.target.checked;store('final_isaret',S);day();tabs();stats()};
+$('cg').onchange=e=>{
+ const t=e.target.dataset.t,y=e.target.dataset.y;
+ if(t){T[t]=e.target.checked;store('final_konu',T);cards()}
+ else if(y){const v=e.target.value;Y[y]=v===''?null:Math.max(0,Math.min(100,+v));store('final_yid',Y);cards()}
+};
+$('exl').onchange=e=>{const k=e.target.dataset.x;if(!k)return;if(e.target.value)X[k]=e.target.value;else delete X[k];store('final_tarih',X);exl();day();stats()};
+let rstT=null;
+$('rst').onclick=()=>{if(!rstT){$('rst').textContent='Emin misin? Silmek için tekrar bas';rstT=setTimeout(()=>{rstT=null;$('rst').textContent='İşaretleri sıfırla'},4000);return}
+ clearTimeout(rstT);rstT=null;$('rst').textContent='İşaretleri sıfırla';S={};T={};store('final_isaret',S);store('final_konu',T);day();tabs();stats();cards()};
+
+alerts();tabs();day();cards();exl();stats();now();nLoad();tShow();
+setInterval(()=>{now();stats();if(!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.x))exl();if(sel===todayIdx())day()},60000);
+</script>
+</body>
+</html>

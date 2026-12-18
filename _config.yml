@@ -1,0 +1,3 @@
+# docs klasörü siteye çıkmasın
+exclude:
+  - docs
